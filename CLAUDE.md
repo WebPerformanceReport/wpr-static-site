@@ -39,7 +39,7 @@ This is an **Eleventy (11ty)** static site. The config is `eleventy.config.js` a
 
 **CSS:** Single `style.css` at root, loaded with a cache-busting query string (e.g. `?20260114`). Update this string when releasing CSS changes.
 
-**Pricing amounts** on the plans page live in `plans/index.liquid`. Each card has four price spans, one per billing period and currency: `.ui-price--m-eur`, `.ui-price--y-eur`, `.ui-price--m-usd` and `.ui-price--y-usd` (`m` = monthly, `y` = annual). `style.css` only shows the span that matches the checked Monthly/Annual and EUR/USD radios, so a price change means editing all four spans in the card.
+**Pricing amounts** on the plans page live in `plans/index.liquid`. Each card has four price spans, one per billing period and currency: `.ui-price--m-eur`, `.ui-price--y-eur`, `.ui-price--m-usd` and `.ui-price--y-usd` (`m` = monthly, `y` = annual). `style.css` only shows the span that matches the checked Monthly/Annual and EUR/USD radios, so a price change means editing all four spans in the card. The compare table repeats each price under the plan name in its header (`.ui-table-compare__price`, same four spans, no decimal markup), so edit those four as well.
 
 **Subscription form** (`_includes/layouts/home-formular.njk`) posts to `https://webperformancereport.com/report/proxy/subscribe.php`. The honeypot field (`name="company"`) and hidden timestamp (`name="ts"`) are anti-spam measures — do not remove them.
 
