@@ -1269,8 +1269,8 @@ main > section.ui-section-title:first-of-type {
 }
 
 /* Cards in a row share one height, and each card is a column whose button
-   is pushed to the bottom, so the buttons line up even when a card has more
-   content (Free has an extra line under its price). */
+   is pushed to the bottom, so the buttons line up even when one card's text
+   runs longer than its neighbours'. */
 .ui-section-pricing__layout {
   align-items: stretch;
 }
@@ -1286,9 +1286,9 @@ main > section.ui-section-title:first-of-type {
 
 /* Where subgrid is supported, each card's six parts (title, description,
    price, list, button, note) share rows with the other cards in its grid, so
-   lists, buttons and notes line up whatever the text length: Free has an
-   extra line under its price and a shorter note. Spacing inside the card is unchanged; the
-   flex column above is the fallback. */
+   lists, buttons and notes line up whatever the text length. Free sits alone
+   in its own grid, so this only matters for the paid rows. Spacing inside the
+   card is unchanged; the flex column above is the fallback. */
 @supports (grid-template-rows: subgrid) {
   .ui-component-card--pricing {
     display: grid;
@@ -1372,6 +1372,46 @@ main > section.ui-section-title:first-of-type {
 #ui-component-toggle__yearly:checked ~ #ui-component-toggle__usd:checked ~ div .ui-price--m-usd { display: none; }
 #ui-component-toggle__yearly:checked ~ #ui-component-toggle__usd:checked ~ div .ui-price--y-usd { display: inline; }
 
+/* FREE PLAN
+
+   Free sits on its own row under the paid plans, one card wide and centred,
+   behind an "Or start for free" rule. */
+
+.ui-section-pricing__divider {
+  align-items: center;
+  color: var(--ui-color-n-400);
+  display: flex;
+  font-size: .875rem;
+  font-weight: 600;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+}
+
+.ui-section-pricing__divider::before,
+.ui-section-pricing__divider::after {
+  border-top: .0625rem solid var(--ui-color-border);
+  content: "";
+  flex: 1;
+}
+
+.ui-section-pricing__free {
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+@media screen and (min-width: 48rem) {
+  .ui-section-pricing__free {
+    grid-template-columns: calc((100% - var(--ui-layout-gutter)) / 2);
+  }
+}
+
+@media screen and (min-width: 64rem) {
+  .ui-section-pricing__free {
+    grid-template-columns: calc((100% - var(--ui-layout-gutter) * 2) / 3);
+  }
+}
+
 /* LIST */
 
 .ui-component-list--pricing {
@@ -1396,7 +1436,7 @@ main > section.ui-section-title:first-of-type {
 
 .ui-table-compare {
   border-collapse: collapse;
-  min-width: 49rem;
+  min-width: 56rem;
   width: 100%;
 }
 
@@ -1422,17 +1462,79 @@ main > section.ui-section-title:first-of-type {
   background-color: rgba(102, 144, 185, 0.12);
 }
 
-.ui-table-compare th:nth-child(5),
-.ui-table-compare td:nth-child(5) {
+/* Growth is the sixth column (after the row headings, Free and Seed). */
+.ui-table-compare th:nth-child(6),
+.ui-table-compare td:nth-child(6) {
   border-color: rgba(66, 106, 144, 0.25);
   border-left-color: rgba(66, 106, 144, 0.35);
   border-right-color: rgba(66, 106, 144, 0.35);
 }
 
-.ui-table-compare th:nth-child(4),
-.ui-table-compare td:nth-child(4) {
+.ui-table-compare th:nth-child(5),
+.ui-table-compare td:nth-child(5) {
   border-right-color: rgba(66, 106, 144, 0.35);
 }
+
+/* Price under each plan name in the table head. Hidden unless :has() is
+   supported: the table is outside the radios' section, so only the :has()
+   rules below can make it follow the toggles. Without them it would stay on
+   monthly EUR while the cards switch, and show two prices for one plan.
+   aria-hidden in the markup keeps it out of the column name screen readers
+   repeat in every cell; the cards already announce the price. */
+.ui-table-compare__price {
+  display: none;
+  font-size: .8125rem;
+  font-weight: 600;
+  margin-top: .25rem;
+}
+
+.ui-table-compare__price small {
+  color: var(--ui-color-n-400);
+  font-weight: 400;
+}
+
+/* Second line of a cell, e.g. "Compares the last 4 deliveries". */
+.ui-table-compare__sub {
+  color: var(--ui-color-n-400);
+  display: block;
+  font-size: .75rem;
+  line-height: 1.4;
+  margin-top: .125rem;
+}
+
+/* Included / not included marks. The label is on the span (role="img"), so
+   screen readers read "Included" rather than an empty cell. */
+.ui-table-compare__icon {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+  display: inline-block;
+  height: 1.125rem;
+  vertical-align: middle;
+  width: 1.125rem;
+}
+
+.ui-table-compare__icon--yes {
+  background-image: url(https://res.cloudinary.com/uisual/image/upload/assets/icons/check.svg);
+}
+
+.ui-table-compare__icon--no {
+  background-image: url(https://res.cloudinary.com/uisual/image/upload/assets/icons/cross.svg);
+}
+
+@supports selector(:has(*)) {
+  .ui-table-compare__price { display: block; }
+}
+
+/* The table sits in another section from the radios, so `:checked ~` cannot
+   reach it: these follow the same toggles through :has(). */
+.page--plans:has(#ui-component-toggle__yearly:checked) .ui-table-compare .ui-price--m-eur { display: none; }
+.page--plans:has(#ui-component-toggle__yearly:checked) .ui-table-compare .ui-price--y-eur { display: inline; }
+.page--plans:has(#ui-component-toggle__usd:checked) .ui-table-compare .ui-price--m-eur { display: none; }
+.page--plans:has(#ui-component-toggle__usd:checked) .ui-table-compare .ui-price--m-usd { display: inline; }
+.page--plans:has(#ui-component-toggle__yearly:checked):has(#ui-component-toggle__usd:checked) .ui-table-compare .ui-price--y-eur,
+.page--plans:has(#ui-component-toggle__yearly:checked):has(#ui-component-toggle__usd:checked) .ui-table-compare .ui-price--m-usd { display: none; }
+.page--plans:has(#ui-component-toggle__yearly:checked):has(#ui-component-toggle__usd:checked) .ui-table-compare .ui-price--y-usd { display: inline; }
 
 /*--------------------------------------------------------------
 |
