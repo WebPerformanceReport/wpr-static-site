@@ -2283,6 +2283,10 @@ main > section.ui-section-title:first-of-type {
 .wpr-alert { display:flex; align-items:center; gap:.5rem; padding:.75rem 1rem; border-radius:.375rem; font-weight:500; }
 .wpr-alert--success { background:#e8f5e9; color:#1b5e20; border:1px solid #c8e6c9; }
 .wpr-alert--error   { background:#ffebee; color:#b71c1c; border:1px solid #ffcdd2; }
+.wpr-alert--info    { background:#eef3f8; color:var(--ui-color-brand-hover); border:1px solid #c9d7e5; }
+.wpr-alert--info a  { color:var(--ui-color-brand); font-weight:700; text-decoration:underline; }
+.wpr-alert--info a:hover,
+.wpr-alert--info a:focus-visible { color:var(--ui-color-brand-hover); }
 .wpr-alert__icon { font-size:1.1em; line-height:1; }
 .wpr-subscribe .hp { display: none; position:absolute !important; left:-9999px !important; visibility:hidden !important; }
 .wpr-subscribe label span { color: #ff4949; }
