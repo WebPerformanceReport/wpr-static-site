@@ -28,12 +28,28 @@
   const setTs = () => { if (tsEl) tsEl.value = Math.floor(Date.now() / 1000); };
   setTs();
 
-  function renderMessage(type, text) {
+  const ICONS = { success: '✅', error: '❌', info: '👋' };
+
+  const BOARD_URL = 'https://board.webperformancereport.com/?utm_source=webperfreport&utm_medium=website&utm_campaign=subscribe&utm_content=existing-account';
+
+  const EXISTING_ACCOUNT_HTML =
+    'You already have an account with this email. ' +
+    `<a href="${BOARD_URL}">Log in to your Board</a> to create this report.`;
+
+  // The Board answers 303 (or a message saying the user exists) when the
+  // email already has an account. That is not an error: point them to the Board.
+  function isExistingAccount(res, data) {
+    if (res.status === 303) return true;
+    const msg = data && typeof data.message === 'string' ? data.message : '';
+    return /already\s+(exists?|registered)/i.test(msg);
+  }
+
+  function renderMessage(type, html) {
     msgBox.hidden = false;
     msgBox.innerHTML =
       `<div class="wpr-alert wpr-alert--${type}">
-         <span class="wpr-alert__icon">${type === 'success' ? '✅' : '❌'}</span>
-         <span>${text}</span>
+         <span class="wpr-alert__icon">${ICONS[type] || ''}</span>
+         <span>${html}</span>
        </div>`;
     msgBox.tabIndex = -1;
     msgBox.focus({ preventScroll: true });
@@ -43,7 +59,6 @@
     if (data && typeof data.message === 'string' && data.message.trim()) return data.message;
     switch (res.status) {
       case 201: return 'Subscription received. Check your inbox.';
-      case 303: return 'User already exists';
       case 400: return 'Invalid data. Please review your email/URL or accept the policy.';
       case 401:
       case 403: return 'Not authorized.';
@@ -82,6 +97,12 @@
       });
 
       const data = await res.json().catch(() => ({}));
+
+      if (isExistingAccount(res, data)) {
+        renderMessage('info', EXISTING_ACCOUNT_HTML);
+        return;
+      }
+
       const text = humanize(res, data);
 
       if (res.ok && (data.status === 'success' || res.status === 201)) {
