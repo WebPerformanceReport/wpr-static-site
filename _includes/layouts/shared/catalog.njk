@@ -8,10 +8,13 @@
         {#- Each report type links to its report page, on every page, including
             the page it points to. No count in the copy: more report types are
             coming. -#}
+        {#- The "Get the report" buttons all share one visible text, so each
+            aria-label starts with it (so voice control still matches it) and
+            then names the report. -#}
         {%- macro reportType(name, path) -%}
           <a href="{{ path | url }}">{{ name }}</a>
         {%- endmacro %}
-        <p class="ui-text-intro">Automated {{ reportType("Performance", "/") }}, {{ reportType("Security", "/httpo/") }}, {{ reportType("Accessibility", "/wave/") }}, {{ reportType("Analytics", "/ga4/") }} and {{ reportType("SEO", "/gsc/") }} reports, delivered to your inbox at the right time.</p>
+        <p class="ui-text-intro">Automated {{ reportType("Performance", "/") }}, {{ reportType("Security", "/httpo/") }}, {{ reportType("Accessibility", "/wave/") }}, {{ reportType("Analytics", "/ga4/") }}, {{ reportType("SEO", "/gsc/") }} and {{ reportType("AI Search", "/gsc-ai/") }} reports, delivered to your inbox at the right time.</p>
         <div class="ui-section-catalog__layout ui-layout-grid ui-layout-grid-3">
             <div class="ui-component-card--catalog">
                 <h3>WebPageTest Report</h3>
@@ -21,7 +24,7 @@
                         <img src="{{ '/' | url }}assets/img/catalog/webpagetest-report.png" loading="lazy" alt="WebPageTest report" width="200" height="71" class="ui-section-catalog--report-logo">
                     </a>
                 </div>
-                <a href="{{ '/' | url }}#Subscribe" role="link" aria-label="Get the WebPageTest report" class="ui-component-card--catalog-cta">Get the report</a>
+                <a href="{{ '/' | url }}#Subscribe" aria-label="Get the report: WebPageTest" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
             <div class="ui-component-card--catalog">
                 <h3>HTTP Observatory Report</h3>
@@ -31,7 +34,7 @@
                         <img src="{{ '/' | url }}assets/img/catalog/http-observatory-report.png" loading="lazy" alt="HTTP Observatory report" width="200" height="43" class="ui-section-catalog--report-logo">
                     </a>
                 </div>
-                <a href="{{ '/' | url }}httpo/#Subscribe" role="link" aria-label="Get the HTTP Observatory report" class="ui-component-card--catalog-cta">Get the report</a>
+                <a href="{{ '/' | url }}httpo/#Subscribe" aria-label="Get the report: HTTP Observatory" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
             <div class="ui-component-card--catalog">
                 <h3>WAVE Report</h3>
@@ -41,7 +44,7 @@
                         <img src="{{ '/' | url }}assets/img/catalog/wave-report.png" loading="lazy" alt="WAVE web accessibility evaluation tool report" width="200" height="43" class="ui-section-catalog--report-logo">
                     </a>
                 </div>
-                <a href="{{ '/' | url }}wave/#Subscribe" role="link" aria-label="Get the WAVE report" class="ui-component-card--catalog-cta">Get the report</a>
+                <a href="{{ '/' | url }}wave/#Subscribe" aria-label="Get the report: WAVE" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
         </div>
         <div class="ui-section-catalog__layout ui-layout-grid ui-layout-grid-3">
@@ -53,7 +56,7 @@
                         <img src="{{ '/' | url }}assets/img/catalog/google-analytics-ga4.png" loading="lazy" alt="Google Analytics 4 report" width="200" height="204" class="ui-section-catalog--report-logo">
                     </a>
                 </div>
-                <a href="{{ '/' | url }}ga4/" role="link" aria-label="Get the GA4 report" class="ui-component-card--catalog-cta">Get the report</a>
+                <a href="{{ '/' | url }}ga4/" aria-label="Get the report: GA4" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
             <div class="ui-component-card--catalog">
                 <h3>Search Console Report</h3>
@@ -63,12 +66,24 @@
                         <img src="{{ '/' | url }}assets/img/catalog/google-search-console.png" loading="lazy" alt="Google Search Console report" width="200" height="92" class="ui-section-catalog--report-logo">
                     </a>
                 </div>
-                <a href="{{ '/' | url }}gsc/" role="link" aria-label="Get the Search Console report" class="ui-component-card--catalog-cta">Get the report</a>
+                <a href="{{ '/' | url }}gsc/" aria-label="Get the report: Search Console" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
+            <div class="ui-component-card--catalog">
+                <h3>Search Console AI Report</h3>
+                <p>Clicks, impressions and click-through rate from generative AI features in Google Search, such as AI Overviews and AI Mode, by page, country, device and day.</p>
+                <div class="ui-component-card--catalog-media">
+                    <a href="{{ '/' | url }}gsc-ai/">
+                        <img src="{{ '/' | url }}assets/img/catalog/google-search-console.png" loading="lazy" alt="Google Search Console AI report" width="200" height="92" class="ui-section-catalog--report-logo">
+                    </a>
+                </div>
+                <a href="{{ '/' | url }}gsc-ai/" aria-label="Get the report: Search Console AI" class="ui-component-card--catalog-cta">Get the report</a>
+            </div>
+        </div>
+        <div class="ui-section-catalog__layout ui-section-catalog__layout--feature">
             <div class="ui-component-card--catalog ui-component-card--catalog-feature">
-                <h3>Want all five?</h3>
-                <p>Every report type is unlocked on the paid plans, each with its own URLs, recipients and schedule.</p>
-                <a href="{{ '/' | url }}plans/" role="link" aria-label="See Plans" class="ui-component-card--catalog-cta">See Plans</a>
+                <h3>Want all six?</h3>
+                <p>One subscription, every report: performance, security, accessibility, analytics, SEO and AI search. Give each report its own pages, recipients and schedule, so every team gets the numbers it acts on, in its own inbox.</p>
+                <a href="{{ '/' | url }}plans/" aria-label="See Plans" class="ui-component-card--catalog-cta">See Plans</a>
             </div>
         </div>
     </div>

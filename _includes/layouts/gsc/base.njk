@@ -57,8 +57,8 @@
     }
     </style>
 
-    <link rel="preload" as="style" href="{{ '/' | url }}style.css?20261206">
-    <link rel="stylesheet" href="{{ '/' | url }}style.css?20261206">
+    <link rel="preload" as="style" href="{{ '/' | url }}style.css?20261219">
+    <link rel="stylesheet" href="{{ '/' | url }}style.css?20261219">
 
     <!-- TITLE -->
     <title>{{ title }}</title>
@@ -156,7 +156,8 @@
               <h3 class="ui-section-about__title">About WebPerformance Report</h3>
               <p>WebPerformance Report is a reporting service. It gathers data from the tools you already trust and turns it into a clear report delivered to your inbox, on your schedule. Free to start, no dashboard to keep checking.</p>
               <p><strong>The Google Search Console Report</strong> shows clicks, impressions, CTR and average position from your Search Console property next to the previous period, for your top queries, countries, devices and pages, so a query slipping down the results shows up while you can still act on it.</p>
-              <a href="https://webperformancereport.com/report/gsc/" rel="noopener" target="_blank" class="ui-component-button ui-component-button-normal ui-section-about__button">See the search report</a>
+              <p>Want to know how your pages do in Google’s generative AI features, such as AI Overviews and AI Mode? See the <a href="{{ '/' | url }}gsc-ai/">Search Console AI Report</a>.</p>
+              <a href="{{ '/report/gsc/' | url }}" rel="noopener" target="_blank" class="ui-component-button ui-component-button-normal ui-section-about__button">See the search report</a>
             </div>
             <!-- THE SOURCE: the tool behind this page's report -->
             <div class="ui-section-about__card ui-section-about__card--source">
@@ -202,7 +203,7 @@
               <p>The pages that earn the most search traffic, so you can tell which content Google is sending people to.</p>
             </li>
           </ul>
-          <a href="https://webperformancereport.com/report/gsc/" rel="noopener" target="_blank" class="ui-component-button ui-component-button-normal ui-component-button-primary ui-section-inside__button">See a full search report</a>
+          <a href="{{ '/report/gsc/' | url }}" rel="noopener" target="_blank" class="ui-component-button ui-component-button-normal ui-component-button-primary ui-section-inside__button">See a full search report</a>
         </div>
       </section>
       <section class="ui-section-title">

@@ -1,0 +1,615 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Search Console AI Report Sample | WebPerformance Report</title>
+<meta name="description" content="Sample Google Search Console AI report with example data: clicks, impressions and CTR from AI Overviews and AI Mode by page, country, device and day.">
+<meta property="og:title" content="Google Search Console AI Report Sample | WebPerformance Report">
+<meta property="og:description" content="Sample Google Search Console AI report with example data: clicks, impressions and CTR from AI Overviews and AI Mode by page, country, device and day.">
+<meta property="og:image" content="https://webperformancereport.com/assets/img/webperformance-report-google-search-console-ai.png">
+<meta property="og:url" content="https://webperformancereport.com/report/gsc-ai/">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<style type="text/css">
+#outlook a{padding:0}.ExternalClass{width:100%}.ExternalClass,.ExternalClass p,.ExternalClass span,.ExternalClass font,.ExternalClass td,.ExternalClass div{line-height:100%}table td{border-collapse:collapse;mso-line-height-rule:exactly}.nl2go_preheader{display:none!important;mso-hide:all!important;mso-line-height-rule:exactly;visibility:hidden!important;line-height:0!important;font-size:0!important}body{width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;margin:0;padding:0}img{outline:none;text-decoration:none;-ms-interpolation-mode:bicubic}a img{border:none}table{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}th{font-weight:normal;text-align:left}*[class="gmail-fix"]{display:none!important}p,h1,h2,h3,h4,ol,ul,li{margin:0}.default-button{color:#fff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word}a,a:link{color:#6690b9;text-decoration:underline}a[x-apple-data-detectors]{color:inherit!important;text-decoration:inherit!important;font-size:inherit!important;font-family:inherit!important;font-weight:inherit!important;line-height:inherit!important}@media (max-width:600px){body{-webkit-text-size-adjust:none;padding-top:10px!important}}
+</style>
+<!--[if mso]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+</head>
+
+<body bgcolor="#f9fafc" text="#3b3f44" link="#6690b9" yahoo="fix" style="background-color:#f9fafc;padding-top:38px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#f9fafc;width:100%;">
+<tr><td>
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="590" align="center" style="width:100%;max-width:590px;">
+<tr><td valign="top" style="background-color:#f9fafc;">
+
+<!-- Sample report note -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#f9fafc;padding:10px 30px;text-align:center;">
+<div style="text-align:center;"><p style="margin:0;text-align:center;"><span style="color:#666666;font-family:'Courier New',Courier,monospace;font-size:13px;">Sample report with example data</span></p></div>
+</td></tr>
+</table>
+
+<!-- Logo -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="110" align="center" style="table-layout:fixed;width:110px;margin:0 auto;">
+<tr><td>
+<a href="https://webperformancereport.com/" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="images/webperformance-report-logo.png" width="110" height="110" alt="WebPerformance Report" border="0" style="display:block;width:100%;"></a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Header brand -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#6690B9;padding:10px 20px;text-align:center;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:24px;"><h1 style="display:inline;margin:0;font:inherit;"><a href="https://webperformancereport.com/" target="_blank" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(255,255,255);font-size:24px;"><strong>WebPerformance Report</strong></span></a></h1>
+<br><a href="https://search.google.com/search-console/about?utm_source=webperfreport&utm_medium=report" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(255,255,255);font-size:14px;">Google Search Console - Generative AI</span></a></div></div>
+</td></tr>
+</table>
+
+<!-- Report info -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:10px 20px 6px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="table-layout:fixed;width:100%;">
+<tr><td align="left" valign="top" style="text-align:left;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Search Console AI performance for:</strong></span></h2>
+<br><strong>Domain:</strong> example.com
+<br><strong>Date range:</strong> 2026-12-10 - 2026-12-16
+<br><strong>Period:</strong> last 7 days - compare previous period
+<br><strong>Date:</strong> 2026-12-18
+<br><strong>ID:</strong> demo3382a77f697</div></div>
+</td></tr>
+</table>
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="table-layout:fixed;width:100%;">
+<tr><td align="center" valign="top" style="padding:5px 0;text-align:center;">
+<div><p style="margin:0;font-family:arial,helvetica,sans-serif;font-size:14px;"><a href="https://board.webperformancereport.com/report/create/web-page-test?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=performance" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>Performance</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://board.webperformancereport.com/report/create/http-observatory?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=security" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>Security</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://board.webperformancereport.com/report/create/wave?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=accessibility" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>Accessibility</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://board.webperformancereport.com/report/create/ga4?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=analytics" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>Analytics</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://board.webperformancereport.com/report/create/gsc?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=seo" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>SEO</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://board.webperformancereport.com/report/create/gsc-ai?utm_source=webperfreport&utm_medium=report-gsc-ai&utm_campaign=create-report&utm_content=ai-search" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:rgb(102,144,185);font-size:14px;"><u>AI Search</u></span></a><span style="font-size:14px;color:#3c4858;">&nbsp;-&nbsp;</span><a href="https://webperformancereport.com/plans/?utm_source=webperfreport&utm_medium=report_shortcut&utm_campaign=upgrade" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;"><span style="color:#445F78;font-size:14px;"><strong><u>Upgrade</u></strong></span></a></p></div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:5px 15px 10px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Promo Seed Plan -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" valign="top" style="background-color:#2f6b4f;padding:5px 20px;text-align:center;">
+<p style="margin:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;">🌱 New entry plan: <strong>Seed</strong> for just <strong>$5/month</strong> | <a href="https://webperformancereport.com/plans/?utm_source=webperfreport&utm_medium=report&utm_campaign=seed-plan&utm_content=promo-banner" target="_blank" rel="noopener noreferrer" style="color:#ffffff;text-decoration:underline;"><strong>Get Seed&nbsp;→</strong></a></p>
+</td></tr>
+</table>
+
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:10px 15px 15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Performance Summary heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Performance Summary</strong></span></h2>
+<br>Clicks and impressions from AI Overviews and AI Mode in Google Search.</div></div>
+</td></tr>
+</table>
+
+<!-- Performance Summary tiles: clicks, impressions, CTR -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="color:#3b3f44;font-family:arial,helvetica,sans-serif;font-size:14px;line-height:1.5;word-break:break-word;">
+<table style="width:100%;table-layout:fixed;margin:auto;border:3px solid #fff;border-collapse:collapse;padding:5px;margin-top:15px;">
+<thead><tr>
+<th width="34%" style="border:3px solid #fff;padding:10px 5px;text-align:center;background:#5e97f6;width:34%;"><div style="line-height:1.2;"><span style="font-size:30px;color:#fff;"><strong>1,284</strong></span></div><div style="line-height:1.2;"><span style="color:#9bce54;font-size:15px;">⬆</span><small style="color:#9bce54;font-size:13px;">58.13%</small></div></th>
+<th width="33%" style="border:3px solid #fff;padding:10px 5px;text-align:center;background:#5e35b1;width:33%;"><div style="line-height:1.2;"><span style="font-size:30px;color:#fff;"><strong>96,410</strong></span></div><div style="line-height:1.2;"><span style="color:#9bce54;font-size:15px;">⬆</span><small style="color:#9bce54;font-size:13px;">39.93%</small></div></th>
+<th width="33%" style="border:3px solid #fff;padding:10px 5px;text-align:center;background:#00897b;width:33%;"><div style="line-height:1.2;"><span style="font-size:30px;color:#fff;"><strong>1.33</strong></span></div><div style="line-height:1.2;"><span style="color:#9bce54;font-size:15px;">⬆</span><small style="color:#9bce54;font-size:13px;">0.15</small></div></th>
+</tr></thead>
+<tbody><tr>
+<td style="border:3px solid #fff;padding:5px;text-align:center;"><div style="line-height:16px;"><span style="font-size:11px;">Clicks</span></div></td>
+<td style="border:3px solid #fff;padding:5px;text-align:center;"><div style="line-height:16px;"><span style="font-size:11px;">Impressions</span></div></td>
+<td style="border:3px solid #fff;padding:5px;text-align:center;"><div style="line-height:16px;"><span style="font-size:11px;">Click-Through Rate (%)</span></div></td>
+</tr></tbody>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Generative AI Performance -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="495" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:495px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console/performance/search-analytics/ai?resource_id=sc-domain%3Aexample.com&num_of_days=7&metrics=CLICKS%2CIMPRESSIONS%2CCTR" target="_blank" data-btn="1" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Generative AI Performance</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Perf Links heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px 8px 20px;line-height:1.5;">
+<div><div style="margin:0;font-family:'Courier New',Courier,monospace;font-size:14px;color:#3c4858;"><h2 style="display:inline;margin:0;font:inherit;"><strong><span style="color:#222;"><span style="font-size:20px;">Perf Links</span></span></strong></h2>
+<br>Great posts about web tech.</div></div>
+</td></tr>
+</table>
+
+
+<!-- Perf links list -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding-bottom:5px;padding-left:20px;padding-right:20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="table-layout:fixed;width:100%;">
+<tr><td align="left" valign="top" style="text-align:left;line-height:1.5;">
+<div><p style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;">⚡️&nbsp;<a href="https://calendar.perfplanet.com/2026/why-web-performance-not-successful-as-seo-what-do-about-it/?utm_source=webperfreport&utm_medium=report&utm_campaign=perflink" type="absoluteLink" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;">Why Isn’t Web Performance as Successful as SEO?</a>&nbsp;<span style="color:#777;font-size:11px;">[perfplanet]</span></p></div>
+</td></tr>
+<tr><td align="left" valign="top" style="text-align:left;line-height:1.5;">
+<div><p style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;">⚡️&nbsp;<a href="https://developer.chrome.com/blog/jounce-media-crux-ad-metrics?utm_source=webperfreport&utm_medium=report&utm_campaign=perflink" type="absoluteLink" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;">Correlation between CrUX ad metrics and advertiser campaign</a>&nbsp;<span style="color:#777;font-size:11px;">[chrome]</span></p></div>
+</td></tr>
+<tr><td align="left" valign="top" style="text-align:left;line-height:1.5;">
+<div><p style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;">⚡️&nbsp;<a href="https://calendar.perfplanet.com/2026/what-can-ai-link-fetchers-learn-from-web-performance/?utm_source=webperfreport&utm_medium=report&utm_campaign=perflink" type="absoluteLink" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;">What can AI Link Fetchers Learn from Web Perf?</a>&nbsp;<span style="color:#777;font-size:11px;">[perfplanet]</span></p></div>
+</td></tr>
+<tr><td align="left" valign="top" style="text-align:left;line-height:1.5;">
+<div><p style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;">⚡️&nbsp;<a href="https://debbie.codes/blog/modern-css-fixes-for-scrollbars-dark-mode-and-code-contrast?utm_source=webperfreport&utm_medium=report&utm_campaign=perflink" type="absoluteLink" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;">Modern CSS Fixes for Scrollbars</a>&nbsp;<span style="color:#777;font-size:11px;">[debbie]</span></p></div>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Top Pages heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Top Pages</strong></span></h2>
+<br>Pages that earned the most clicks and impressions from AI features.</div></div>
+</td></tr>
+</table>
+
+<!-- Top Pages table -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding-bottom:10px;padding-left:20px;padding-right:20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="color:#3b3f44;font-family:arial,helvetica,sans-serif;font-size:14px;line-height:1.5;word-break:break-word;">
+<table style="width:100%;table-layout:fixed;margin:auto;border:1px solid #c0c0c0;border-collapse:collapse;padding:5px;margin-top:15px;">
+<thead><tr>
+<th width="40%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:40%;"><strong>Page</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Clicks</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Impressions</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>CTR (%)</strong></th>
+</tr></thead>
+<tbody>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>/blog/core-web-vitals-guide/</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>386 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>18,420 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>2.10 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>/tools/lighthouse-alternative/</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>241 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>12,870 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.87 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>/pricing/</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>168 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>6,940 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>2.42 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>/blog/ai-overviews-seo/</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>142 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>9,310 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.53 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+</tbody>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Pages Details -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="275" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:275px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console/performance/search-analytics/ai?resource_id=sc-domain%3Aexample.com&num_of_days=7&metrics=CLICKS%2CIMPRESSIONS%2CCTR&breakdown=page" target="_blank" data-btn="2" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Pages Details</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Top Countries heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Top Countries</strong></span></h2>
+<br>Where your AI search traffic comes from.</div></div>
+</td></tr>
+</table>
+
+<!-- Top Countries table -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding-bottom:10px;padding-left:20px;padding-right:20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="color:#3b3f44;font-family:arial,helvetica,sans-serif;font-size:14px;line-height:1.5;word-break:break-word;">
+<table style="width:100%;table-layout:fixed;margin:auto;border:1px solid #c0c0c0;border-collapse:collapse;padding:5px;margin-top:15px;">
+<thead><tr>
+<th width="40%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:40%;"><strong>Country</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Clicks</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Impressions</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>CTR (%)</strong></th>
+</tr></thead>
+<tbody>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>United States of America</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>512 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>38,900 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.32 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>United Kingdom</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>164 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>11,240 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.46 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>Germany</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>121 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>8,760 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.38 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>Spain</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>96 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>6,820 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.41 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+</tbody>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Countries Details -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="275" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:275px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console/performance/search-analytics/ai?resource_id=sc-domain%3Aexample.com&num_of_days=7&metrics=CLICKS%2CIMPRESSIONS%2CCTR&breakdown=country" target="_blank" data-btn="3" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Countries Details</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Device Category heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Device Category</strong></span></h2>
+<br>AI search performance across device types.</div></div>
+</td></tr>
+</table>
+
+<!-- Device Category table -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding-bottom:10px;padding-left:20px;padding-right:20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="color:#3b3f44;font-family:arial,helvetica,sans-serif;font-size:14px;line-height:1.5;word-break:break-word;">
+<table style="width:100%;table-layout:fixed;margin:auto;border:1px solid #c0c0c0;border-collapse:collapse;padding:5px;margin-top:15px;">
+<thead><tr>
+<th width="40%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:40%;"><strong>Device</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Clicks</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Impressions</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>CTR (%)</strong></th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>Desktop</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>742 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>51,230 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.45 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>Mobile</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>521 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>43,180 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.21 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>Tablet</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>21 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>2,000 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.05 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+</tbody>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Devices Details -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="275" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:275px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console/performance/search-analytics/ai?resource_id=sc-domain%3Aexample.com&num_of_days=7&metrics=CLICKS%2CIMPRESSIONS%2CCTR&breakdown=device" target="_blank" data-btn="4" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Devices Details</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Need more reports -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><p style="margin:0;"><strong><span style="font-size:20px;color:rgb(34,34,34);font-family:'Courier New',Courier,monospace;">Need more reports?</span></strong></p>
+<p style="margin:0;"><span style="color:rgb(60,72,88);font-family:'Courier New',Courier,monospace;font-size:14px;">Review more websites, get additional report deliveries, and receive reports more frequently.&nbsp;👉&nbsp;</span><span style="color:rgb(102,144,185);font-family:'Courier New',Courier,monospace;font-size:14px;"><strong><a href="https://webperformancereport.com/plans/?utm_source=webperfreport&utm_medium=report_cta&utm_campaign=upgrade" target="_blank" rel="noopener noreferrer" style="color:#6690b9;text-decoration:underline;">View Plans</a></strong></span></p></div>
+</td></tr>
+</table>
+
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+<!-- Days heading -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding:0 20px;line-height:1.5;">
+<div><div style="margin:0;color:#3c4858;font-family:'Courier New',Courier,monospace;font-size:14px;"><h2 style="display:inline;margin:0;font:inherit;"><span style="color:#222;font-size:20px;"><strong>Days</strong></span></h2>
+<br>The last seven days, each compared with the same day of the previous period.</div></div>
+</td></tr>
+</table>
+
+<!-- Days table -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#ffffff;padding-bottom:10px;padding-left:20px;padding-right:20px;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="color:#3b3f44;font-family:arial,helvetica,sans-serif;font-size:14px;line-height:1.5;word-break:break-word;">
+<table style="width:100%;table-layout:fixed;margin:auto;border:1px solid #c0c0c0;border-collapse:collapse;padding:5px;margin-top:15px;">
+<thead><tr>
+<th width="40%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:40%;"><strong>Date</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Clicks</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>Impressions</strong></th>
+<th width="20%" style="border:1px solid rgb(192,192,192);padding:5px;background:rgb(240,240,240);text-align:center;width:20%;"><strong>CTR (%)</strong></th>
+</tr></thead>
+<tbody>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-16</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>210 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>15,450 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.36 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-15</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>198 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>14,650 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.35 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-14</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>192 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>14,310 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.34 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-13</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>189 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>13,960 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.35 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-12</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>166 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>12,880 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.29 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-11</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>171 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>13,020 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.31 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+<tr>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:left;word-break:break-word;"><span>2026-12-10</span></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>158 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>12,140 <span style="color:#9bce54;">⬆</span></strong></td>
+<td style="border:1px solid #c0c0c0;padding:5px;text-align:center;"><strong>1.30 <span style="color:#9bce54;">⬆</span></strong></td>
+</tr>
+
+</tbody>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Days Details -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="275" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:275px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console/performance/search-analytics/ai?resource_id=sc-domain%3Aexample.com&num_of_days=7&metrics=CLICKS%2CIMPRESSIONS%2CCTR&breakdown=date" target="_blank" data-btn="5" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Days Details</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Button: View Google Search Console -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:10px 20px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="495" align="center" style="background-color:#6690b9;border:1px solid #426a90;border-collapse:separate;border-radius:3px;width:100%;max-width:495px;">
+<tr><td height="21" align="center" valign="top" style="background-color:#6690b9;border-radius:3px;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;font-style:normal;line-height:1.15;padding:9px 5px;text-align:center;word-break:break-word;">
+<a href="https://search.google.com/search-console?resource_id=sc-domain:example.com&hl=en" target="_blank" data-btn="6" style="font-style:normal;font-weight:normal;line-height:1.15;text-decoration:none;word-break:break-word;word-wrap:break-word;display:block;-webkit-text-size-adjust:none;color:#ffffff;font-family:arial,helvetica,sans-serif;font-size:16px;">
+<span style="color:#ffffff;font-family:'Courier New',Courier,monospace;font-size:18px;">View Google Search Console</span>
+</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Divider -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="background-color:#ffffff;width:100%;">
+<tr><td style="padding:15px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation" height="1" style="border-top-style:dotted;background-clip:border-box;border-top-color:#666666;border-top-width:1px;font-size:1px;line-height:1px;">
+<tr><td height="0" style="font-size:0px;line-height:0px;">­</td></tr>
+</table>
+</td></tr>
+</table>
+
+
+
+
+<!-- Social icons -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#ffffff;padding:5px;text-align:center;">
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" align="center">
+<tr>
+<td style="padding:5px;font-size:0;line-height:0;"><a href="https://webperformancereport.com/" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/website_32px.png" width="32" height="32" alt="WebPerformance Report website" border="0" style="display:block;"></a></td>
+<td width="8"></td>
+<td style="padding:5px;font-size:0;line-height:0;"><a href="https://www.linkedin.com/company/webperfreport/" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/linkedin_32px.png" width="32" height="32" alt="WebPerformance Report on LinkedIn" border="0" style="display:block;"></a></td>
+<td width="8"></td>
+<td style="padding:5px;font-size:0;line-height:0;"><a href="https://bsky.app/profile/webperfreport.bsky.social" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="https://img.mailinblue.com/3556974/images/content_library/original/6a1c53233753b08e2cc10f93.png" width="32" height="32" alt="WebPerformance Report on Bluesky" border="0" style="display:block;"></a></td>
+<td width="8"></td>
+<td style="padding:5px;font-size:0;line-height:0;"><a href="https://twitter.com/WebPerfReport" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/twitter_32px.png" width="32" height="32" alt="WebPerformance Report on X" border="0" style="display:block;"></a></td>
+<td width="8"></td>
+<td style="padding:5px;font-size:0;line-height:0;"><a href="https://github.com/WebPerformanceReport" target="_blank" style="color:#6690b9;text-decoration:underline;"><img src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/github_32px.png" width="32" height="32" alt="WebPerformance Report on GitHub" border="0" style="display:block;"></a></td>
+</tr>
+</table>
+</td></tr>
+</table>
+
+<!-- Footer brand strip -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#6690B9;padding:10px 20px;text-align:center;">
+<div><p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:24px;color:#3c4858;"><span style="font-size:12px;"><a href="https://webperformancereport.com" target="_blank" style="color:#6690b9;text-decoration:underline;"><span style="text-decoration:none;color:rgb(255,255,255);"><strong>webperformancereport.com</strong></span></a></span></p></div>
+</td></tr>
+</table>
+
+<!-- Footer -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td style="background-color:#f9fafc;padding-top:10px;">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" role="presentation">
+
+</table>
+</td></tr>
+</table>
+
+<!-- Footer contact info -->
+<table cellspacing="0" cellpadding="0" border="0" role="presentation" width="100%" style="width:100%;">
+<tr><td align="center" style="background-color:#f9fafc;padding:10px;text-align:center;word-wrap:break-word;">
+<div><p style="margin:0;color:#888888;font-family:'Courier New',Courier,monospace;font-size:14px;"><a href="mailto:info@webperformancereport.com" style="color:#888888;text-decoration:underline;">info@webperformancereport.com</a>
+<br>WebPerformance Report
+<br>2021-2026</p></div>
+</td></tr>
+</table>
+
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

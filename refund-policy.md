@@ -1,6 +1,6 @@
 ---
 layout: layouts/refund-policy/index.njk
-title: WebPerformance Report - Refund Policy
+title: Refund Policy | WebPerformance Report
 mainTitle: Refund Policy
 pageClass: page--refund-policy
 ---

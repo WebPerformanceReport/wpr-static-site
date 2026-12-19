@@ -1035,6 +1035,15 @@ main > section.ui-section-title:first-of-type {
    blue, below what any text size needs; hierarchy comes from size and weight. */
 .ui-section-about__card--product strong { color: var(--ui-color-n-000); }
 
+/* Links inside the text (the cross-link between /gsc/ and /gsc-ai/) were brand
+   blue on the brand-blue card, so only the underline showed. White and bold,
+   underlined, so they still read as links. */
+.ui-section-about__card--product p a {
+  color: var(--ui-color-n-000);
+  font-weight: 700;
+  text-decoration-color: currentColor;
+}
+
 .ui-section-about__card--source { background-color: var(--ui-color-n-000); }
 
 .ui-section-about__card--source p { color: var(--ui-color-typography-body); }
@@ -1555,12 +1564,23 @@ main > section.ui-section-title:first-of-type {
   text-align: left;
 }
 
+/* Sized as an h4 whatever the element: /plans/ uses h4, while the report pages
+   use h3 so their headings run h2 → h3 without a skipped level. */
 .ui-section-faq--question {
   background-image: url(https://res.cloudinary.com/uisual/image/upload/assets/icons/question.svg);
+  color: var(--ui-color-typography-heading);
+  font-size: var(--ui-typography-h4);
+  line-height: var(--ui-typography-h4-leading);
+  margin-top: 0;
   margin-bottom: .5rem;
 }
 
 .ui-section-faq--answer { padding-left: 1.875rem; }
+
+/* The 2-column grid centres its items from 768px up, which pushed a short
+   answer away from the left edge of its column. Two classes so this wins over
+   that later media-query rule. */
+.ui-section-faq__layout.ui-layout-grid { justify-items: stretch; }
 
 .ui-section-faq--note {
   color: var(--ui-color-n-700);
@@ -3611,7 +3631,14 @@ main > section.ui-section-title:first-of-type {
   cursor: default;
 }
 
-/* The sixth slot sells the bundle rather than a single report. */
+/* The bundle card sits on its own row under the six report cards, full width,
+   and sells every report type rather than a single one. Grid, not flex: the
+   row must not pick up the 2- and 3-column grid or its third-card offset. */
+.ui-section-catalog__layout--feature {
+  display: grid;
+}
+
+/* The last slot sells the bundle rather than a single report. */
 .ui-component-card--catalog-feature {
   background-color: var(--ui-color-background-secondary);
   border-color: var(--ui-color-background-secondary);
@@ -3621,7 +3648,11 @@ main > section.ui-section-title:first-of-type {
 /* On brand, so white like the title bands. */
 .ui-component-card--catalog-feature h3 { color: var(--ui-color-n-000); }
 
-.ui-component-card--catalog-feature p { color: var(--ui-color-typography-button); }
+/* Keeps the lines a comfortable length on the full-width card. */
+.ui-component-card--catalog-feature p {
+  color: var(--ui-color-typography-button);
+  max-width: 40rem;
+}
 
 .ui-component-card--catalog-feature .ui-component-card--catalog-cta {
   background-color: var(--ui-color-n-000);
