@@ -1,6 +1,6 @@
 ---
 layout: layouts/legal-notice/index.njk
-title: WebPerformance Report - Legal Notice
+title: Legal Notice | WebPerformance Report
 mainTitle: Legal Notice
 pageClass: page--legal-notice
 ---

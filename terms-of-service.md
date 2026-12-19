@@ -1,6 +1,6 @@
 ---
 layout: layouts/terms-of-service/index.njk
-title: WebPerformance Report - Terms of Service
+title: Terms of Service | WebPerformance Report
 mainTitle: Terms of Service
 pageClass: page--terms-of-service
 ---
