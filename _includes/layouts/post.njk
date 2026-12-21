@@ -45,6 +45,19 @@
           {% endif %}
         </div>
       </div>
+      {#- The post's topics as plain-text pills. "post" only puts the page in
+          the blog collection, so it is not shown. Labels come from
+          _data/tagLabels.json; a tag missing there falls back to its slug
+          with spaces. A post without tags shows no list. role="list":
+          Safari drops list semantics from a flex list without bullets. -#}
+      {% set topics = (tags or []) | reject("equalto", "post") %}
+      {% if topics | length %}
+        <ul class="ui-section-post__tags" role="list">
+          {% for tag in topics %}
+            <li class="ui-component-tag">{{ tagLabels[tag] or (tag | replace("-", " ") | capitalize) }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
       <hr class="ui-post-divider">
     </div>
   </section>
