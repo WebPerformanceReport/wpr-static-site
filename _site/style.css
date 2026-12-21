@@ -2474,20 +2474,24 @@ main > section.ui-section-title:first-of-type {
   font-size: var(--ui-typography-s);
 }
 
+/* The post's topics, between the author row and the divider. */
 .ui-section-post__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   list-style: none;
-  margin: 0;
+  margin: 0 0 1.25rem;
   padding: 0;
 }
 
+/* Same pill as the catalog category chip: mist with brand text (4.98:1). */
 .ui-component-tag {
-  background: var(--ui-color-n-100);
+  background: var(--ui-color-n-150);
+  border: .0625rem solid transparent;
   border-radius: 1rem;
-  color: var(--ui-color-n-700);
+  color: var(--ui-color-brand);
   font-size: var(--ui-typography-s);
+  font-weight: 700;
   padding: 0.2rem 0.65rem;
 }
 
@@ -3598,6 +3602,32 @@ main > section.ui-section-title:first-of-type {
 .ui-component-card--catalog-media img {
   max-height: 100%;
   width: auto;
+}
+
+/* Keeps the category chip close to the title it labels, instead of the
+   card's wider gap between items. */
+.ui-component-card--catalog-header {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+/* The category chip: a mist pill with brand text (4.98:1, AA), as the
+   Board's pills and .ui-component-tag. Plain text, so no pointer, hover or
+   focus style; the pill shape and the missing border keep it apart from the
+   buttons. The transparent border draws the pill in Forced Colors Mode, which
+   removes the background. 700 is the only bold weight the site loads. Two
+   classes to beat the card's `p` rule. */
+.ui-component-card--catalog .ui-component-card--catalog-category {
+  background-color: var(--ui-color-n-150);
+  border: .0625rem solid transparent;
+  border-radius: 1rem;
+  color: var(--ui-color-brand);
+  font-size: var(--ui-typography-s);
+  font-weight: 700;
+  line-height: 1.2;
+  padding: .25rem .75rem;
 }
 
 /* Pinned to the bottom so buttons align across a row. */
