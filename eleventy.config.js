@@ -1,4 +1,9 @@
 module.exports = function (eleventyConfig) {
+  // Local server only: reload the whole page after a change. The default patches
+  // the DOM in place, which empties the "On this page" list that posts build
+  // with JavaScript.
+  eleventyConfig.setServerOptions({ domDiff: false });
+
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("fonts");

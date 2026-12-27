@@ -5,20 +5,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
+# Install the pinned Eleventy version (Node 22 or later)
+npm ci
+
 # Build once
-npx @11ty/eleventy
+npm run build
 
 # Build and serve locally with live reload
-npx @11ty/eleventy --serve
+npm start
 
 # Watch mode (build without serving)
-npx @11ty/eleventy --watch
+npx eleventy --watch
 
 # Debug mode
-DEBUG=* npx @11ty/eleventy
+DEBUG=* npx eleventy
 ```
 
 Built output goes to `_site/`. There are no tests or linters configured.
+
+## Deployment
+
+| Workflow | Branch | Target |
+|---|---|---|
+| `deploy-staging-website.yml` | `dev` | `staging.webperformancereport.com` (new server) |
+| `deploy-preview.yml` | `dev` | `preview.webperformancereport.com` (old server) |
+| `deploy-production.yml` | `main` | `webperformancereport.com` (old server) |
+
+The new staging workflow builds the site and copies only `_site/`. The other two run `git pull` on the server without building, so **keep committing `_site/`** until they are retired.
+
+`report/proxy` and `report/wpt` are separate repositories inside `_site/` on the server. The staging workflow never uploads or deletes them.
 
 ## Architecture
 
@@ -41,6 +56,6 @@ This is an **Eleventy (11ty)** static site. The config is `eleventy.config.js` a
 
 **Pricing amounts** on the plans page live in `plans/index.liquid`. Each card has four price spans, one per billing period and currency: `.ui-price--m-eur`, `.ui-price--y-eur`, `.ui-price--m-usd` and `.ui-price--y-usd` (`m` = monthly, `y` = annual). `style.css` only shows the span that matches the checked Monthly/Annual and EUR/USD radios, so a price change means editing all four spans in the card. The compare table repeats each price under the plan name in its header (`.ui-table-compare__price`, same four spans, no decimal markup), so edit those four as well.
 
-**Subscription form** (`_includes/layouts/home-formular.njk`) posts to `https://webperformancereport.com/report/proxy/subscribe.php`. The honeypot field (`name="company"`) and hidden timestamp (`name="ts"`) are anti-spam measures — do not remove them.
+**Subscription form** (`_includes/layouts/home-formular.njk`) posts to `/report/proxy/subscribe.php` on the same website, so live, staging, preview and local copies each use their own proxy. The Observatory and WAVE forms do the same. The honeypot field (`name="company"`) and hidden timestamp (`name="ts"`) are anti-spam measures — do not remove them.
 
 **Sub-products** (`/wave/`, `/httpo/`) each have their own entry `.liquid`, layout chain, and thanks pages, following the same pattern as the main site.

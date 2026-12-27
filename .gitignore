@@ -3,3 +3,4 @@ _site/report/wpt/
 report/proxy/
 report/wpt/
 .env
+node_modules/
