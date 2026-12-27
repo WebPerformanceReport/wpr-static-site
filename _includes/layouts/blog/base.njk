@@ -24,7 +24,7 @@
     <meta property="og:image:width" content="{{ featuredImageWidth }}">
     <meta property="og:image:height" content="{{ featuredImageHeight }}">
     {%- endif %}
-    <meta property="og:image:alt" content="{{ title }}">
+    <meta property="og:image:alt" content="{{ featuredImageAlt or title }}">
     <meta property="og:locale" content="en_GB">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://webperformancereport.com{{ page.url }}">
@@ -64,7 +64,7 @@
     <link rel="stylesheet" href="{{ '/' | url }}style.css?20261221">
 
     <!-- TITLE -->
-    <title>{{ title }} | WebPerformance Report</title>
+    <title>{{ seoTitle or (title + " | WebPerformance Report") }}</title>
 
     {%- if pageClass == "page--post" %}
     <!-- STRUCTURED DATA -->
