@@ -27,7 +27,7 @@ Built output goes to `_site/`. There are no tests or linters configured.
 
 | Workflow | Branch | Target |
 |---|---|---|
-| `deploy-staging-new-server.yml` | `dev` | `staging.webperformancereport.com` (new server) |
+| `deploy-staging-website.yml` | `dev` | `staging.webperformancereport.com` (new server) |
 | `deploy-preview.yml` | `dev` | `preview.webperformancereport.com` (old server) |
 | `deploy-production.yml` | `main` | `webperformancereport.com` (old server) |
 

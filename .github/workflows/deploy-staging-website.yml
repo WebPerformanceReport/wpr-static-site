@@ -1,7 +1,7 @@
 # Builds the site and copies it to staging.webperformancereport.com on the
 # WPR Production server. It runs alongside "Deploy Preview", which still
 # deploys the same branch to the old server.
-name: Deploy Staging (new server)
+name: Deploy Staging Website
 
 on:
   push:
@@ -14,7 +14,7 @@ permissions:
 
 # Never run two staging deployments at the same time.
 concurrency:
-  group: staging-new-server-deploy
+  group: staging-website-deploy
   cancel-in-progress: false
 
 jobs:
