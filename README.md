@@ -19,26 +19,26 @@ cd wpr-static-site
 ### 3. Install dependencies
 
 ```
-npm install
+npm ci
 ```
 
 ### 4. Run Eleventy
 
 ```
-npx @11ty/eleventy
+npm run build
 ```
 
 Or build and host locally for local development
 ```
-npx @11ty/eleventy --serve
+npm start
 ```
 
 Or build automatically when a template changes:
 ```
-npx @11ty/eleventy --watch
+npx eleventy --watch
 ```
 
 Or in debug mode:
 ```
-DEBUG=* npx @11ty/eleventy
+DEBUG=* npx eleventy
 ```

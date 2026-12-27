@@ -5,20 +5,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
+# Install the pinned Eleventy version (Node 22 or later)
+npm ci
+
 # Build once
-npx @11ty/eleventy
+npm run build
 
 # Build and serve locally with live reload
-npx @11ty/eleventy --serve
+npm start
 
 # Watch mode (build without serving)
-npx @11ty/eleventy --watch
+npx eleventy --watch
 
 # Debug mode
-DEBUG=* npx @11ty/eleventy
+DEBUG=* npx eleventy
 ```
 
 Built output goes to `_site/`. There are no tests or linters configured.
+
+## Deployment
+
+| Workflow | Branch | Target |
+|---|---|---|
+| `deploy-staging-new-server.yml` | `dev` | `staging.webperformancereport.com` (new server) |
+| `deploy-preview.yml` | `dev` | `preview.webperformancereport.com` (old server) |
+| `deploy-production.yml` | `main` | `webperformancereport.com` (old server) |
+
+The new staging workflow builds the site and copies only `_site/`. The other two run `git pull` on the server without building, so **keep committing `_site/`** until they are retired.
+
+`report/proxy` and `report/wpt` are separate repositories inside `_site/` on the server. The staging workflow never uploads or deletes them.
 
 ## Architecture
 

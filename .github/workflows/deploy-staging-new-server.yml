@@ -1,0 +1,68 @@
+# Builds the site and copies it to staging.webperformancereport.com on the
+# WPR Production server. It runs alongside "Deploy Preview", which still
+# deploys the same branch to the old server.
+name: Deploy Staging (new server)
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two staging deployments at the same time.
+concurrency:
+  group: staging-new-server-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # _site is still committed for the old deployments. Remove it first so
+      # that only freshly built files are deployed.
+      - name: Build
+        run: |
+          rm -rf _site
+          npm run build
+          test -s _site/index.html
+          test -s _site/style.css
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/staging)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # The server restricts this key to the staging _site folder, so "./" is
+      # that folder. Excluded paths are never uploaded or deleted: the two
+      # report folders are separate repositories, and Plesk manages the rest.
+      - name: Copy the site to the server
+        env:
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+        run: |
+          rsync -rlz --checksum --delete-delay --chmod=D755,F644 --stats \
+            --exclude=/report/proxy/ \
+            --exclude=/report/wpt/ \
+            --exclude=/.well-known/ \
+            --exclude=/.php-ini \
+            --exclude=/.php-version \
+            -e "ssh -i ~/.ssh/staging -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            _site/ "$SSH_USER@$SSH_HOST:./"
