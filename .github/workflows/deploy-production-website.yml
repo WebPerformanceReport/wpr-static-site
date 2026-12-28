@@ -1,6 +1,5 @@
 # Builds the site and copies it to the live website folder on the WPR Production
-# server. "Deploy Production" still deploys main to the old server, which visitors
-# no longer use.
+# server.
 #
 # Every push to main deploys. A manual run is a dry run by default.
 name: Deploy Production Website
@@ -41,8 +40,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # _site is still committed for the old deployments. Remove it first so
-      # that only freshly built files are deployed.
+      # _site is still in Git. Remove it first so that only freshly built files
+      # are deployed.
       - name: Build
         run: |
           rm -rf _site
