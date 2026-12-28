@@ -1,12 +1,14 @@
 # Builds the site and copies it to the live website folder on the WPR Production
-# server. "Deploy Production" still deploys main to the old server, which serves
-# the live website until the DNS is changed.
+# server. "Deploy Production" still deploys main to the old server, which visitors
+# no longer use.
 #
-# Manual start only, and a dry run by default. Add a push trigger for main after
-# the first real deployment has been checked.
+# Every push to main deploys. A manual run is a dry run by default.
 name: Deploy Production Website
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       dry_run:
@@ -65,7 +67,8 @@ jobs:
         env:
           SSH_HOST: ${{ secrets.PRODUCTION_SSH_HOST }}
           SSH_USER: ${{ secrets.PRODUCTION_SSH_USER }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          # Only a manual run can be a dry run. A push to main always deploys.
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
           options=()
           if [ "$DRY_RUN" != "false" ]; then
