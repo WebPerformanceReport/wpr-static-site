@@ -29,14 +29,14 @@ Built output goes to `_site/`. There are no tests or linters configured.
 |---|---|---|
 | `deploy-staging-website.yml` | `dev` | `staging.webperformancereport.com` (new server) |
 | `deploy-preview.yml` | `dev` | `preview.webperformancereport.com` (old server) |
-| `deploy-production-website.yml` | `main`, manual start only | live website folder on the new server, not public until the DNS changes |
-| `deploy-production.yml` | `main` | `webperformancereport.com` (old server) |
+| `deploy-production-website.yml` | `main` | `webperformancereport.com` (new server) |
+| `deploy-production.yml` | `main` | old copy of the website on the old server, no longer public |
 
 The two `-website` workflows build the site and copy only `_site/`. The other two run `git pull` on the server without building, so **keep committing `_site/`** until they are retired.
 
 `report/proxy` and `report/wpt` are separate repositories inside `_site/` on the server. The `-website` workflows never upload or delete them.
 
-`deploy-production-website.yml` does a dry run unless you clear that option. It needs the secrets `PRODUCTION_SSH_HOST`, `PRODUCTION_SSH_USER`, `PRODUCTION_SSH_KEY` and `PRODUCTION_SSH_KNOWN_HOSTS`.
+`deploy-production-website.yml` runs on every push to `main`. A manual run is a dry run unless you clear that option. Cloudflare keeps pages for a long time, so purge its cache after a deployment. The workflow needs the secrets `PRODUCTION_SSH_HOST`, `PRODUCTION_SSH_USER`, `PRODUCTION_SSH_KEY` and `PRODUCTION_SSH_KNOWN_HOSTS`.
 
 ## Architecture
 
