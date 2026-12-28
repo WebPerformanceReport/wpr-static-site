@@ -1,6 +1,5 @@
 # Builds the site and copies it to staging.webperformancereport.com on the
-# WPR Production server. It runs alongside "Deploy Preview", which still
-# deploys the same branch to the old server.
+# WPR Production server.
 name: Deploy Staging Website
 
 on:
@@ -32,8 +31,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # _site is still committed for the old deployments. Remove it first so
-      # that only freshly built files are deployed.
+      # _site is still in Git. Remove it first so that only freshly built files
+      # are deployed.
       - name: Build
         run: |
           rm -rf _site

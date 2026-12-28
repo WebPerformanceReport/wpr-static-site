@@ -27,14 +27,12 @@ Built output goes to `_site/`. There are no tests or linters configured.
 
 | Workflow | Branch | Target |
 |---|---|---|
-| `deploy-staging-website.yml` | `dev` | `staging.webperformancereport.com` (new server) |
-| `deploy-preview.yml` | `dev` | `preview.webperformancereport.com` (old server) |
-| `deploy-production-website.yml` | `main` | `webperformancereport.com` (new server) |
-| `deploy-production.yml` | `main` | old copy of the website on the old server, no longer public |
+| `deploy-staging-website.yml` | `dev` | `staging.webperformancereport.com` |
+| `deploy-production-website.yml` | `main` | `webperformancereport.com` |
 
-The two `-website` workflows build the site and copy only `_site/`. The other two run `git pull` on the server without building, so **keep committing `_site/`** until they are retired.
+Both workflows build the site on GitHub and copy only the fresh `_site/` to the WPR Production server. The `_site/` folder in Git is not deployed.
 
-`report/proxy` and `report/wpt` are separate repositories inside `_site/` on the server. The `-website` workflows never upload or delete them.
+`report/proxy` and `report/wpt` are separate repositories inside `_site/` on the server. These workflows never upload or delete them.
 
 `deploy-production-website.yml` runs on every push to `main`. A manual run is a dry run unless you clear that option. Cloudflare keeps pages for a long time, so purge its cache after a deployment. The workflow needs the secrets `PRODUCTION_SSH_HOST`, `PRODUCTION_SSH_USER`, `PRODUCTION_SSH_KEY` and `PRODUCTION_SSH_KNOWN_HOSTS`.
 
@@ -59,6 +57,6 @@ This is an **Eleventy (11ty)** static site. The config is `eleventy.config.js` a
 
 **Pricing amounts** on the plans page live in `plans/index.liquid`. Each card has four price spans, one per billing period and currency: `.ui-price--m-eur`, `.ui-price--y-eur`, `.ui-price--m-usd` and `.ui-price--y-usd` (`m` = monthly, `y` = annual). `style.css` only shows the span that matches the checked Monthly/Annual and EUR/USD radios, so a price change means editing all four spans in the card. The compare table repeats each price under the plan name in its header (`.ui-table-compare__price`, same four spans, no decimal markup), so edit those four as well.
 
-**Subscription form** (`_includes/layouts/home-formular.njk`) posts to `/report/proxy/subscribe.php` on the same website, so live, staging, preview and local copies each use their own proxy. The Observatory and WAVE forms do the same. The honeypot field (`name="company"`) and hidden timestamp (`name="ts"`) are anti-spam measures — do not remove them.
+**Subscription form** (`_includes/layouts/home-formular.njk`) posts to `/report/proxy/subscribe.php` on the same website, so live, staging and local copies each use their own proxy. The Observatory and WAVE forms do the same. The honeypot field (`name="company"`) and hidden timestamp (`name="ts"`) are anti-spam measures — do not remove them.
 
 **Sub-products** (`/wave/`, `/httpo/`) each have their own entry `.liquid`, layout chain, and thanks pages, following the same pattern as the main site.
