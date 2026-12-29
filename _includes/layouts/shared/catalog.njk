@@ -17,7 +17,7 @@
         {%- macro reportType(name, path) -%}
           <a href="{{ path | url }}">{{ name }}</a>
         {%- endmacro %}
-        <p class="ui-text-intro">Automated {{ reportType("Performance", "/") }}, {{ reportType("Security", "/httpo/") }}, {{ reportType("Accessibility", "/wave/") }}, {{ reportType("Analytics", "/ga4/") }}, {{ reportType("SEO", "/gsc/") }} and {{ reportType("AI Search", "/gsc-ai/") }} reports, delivered to your inbox at the right time.</p>
+        <p class="ui-text-intro">Automated {{ reportType("Performance", "/") }}, {{ reportType("Security", "/httpo/") }}, {{ reportType("Accessibility", "/wave/") }}, {{ reportType("Analytics", "/ga4/") }}, {{ reportType("SEO", "/gsc/") }}, {{ reportType("AI Search", "/gsc-ai/") }} and {{ reportType("Sustainability", "/co2/") }} reports, delivered to your inbox at the right time.</p>
         <div class="ui-section-catalog__layout ui-layout-grid ui-layout-grid-3">
             <div class="ui-component-card--catalog">
                 <header class="ui-component-card--catalog-header">
@@ -100,10 +100,23 @@
                 <a href="{{ '/' | url }}gsc-ai/" aria-label="Get the report: Search Console AI" class="ui-component-card--catalog-cta">Get the report</a>
             </div>
         </div>
-        <div class="ui-section-catalog__layout ui-section-catalog__layout--feature">
+        <div class="ui-section-catalog__layout ui-layout-grid ui-layout-grid-3">
+            <div class="ui-component-card--catalog">
+                <header class="ui-component-card--catalog-header">
+                    <p class="ui-component-card--catalog-category">Sustainability</p>
+                    <h3>Website Carbon Footprint Report</h3>
+                </header>
+                <p>The estimated CO2 of one visit to your page, with its carbon rating, page weight and green hosting check.</p>
+                <div class="ui-component-card--catalog-media">
+                    <a href="{{ '/' | url }}co2/">
+                        <img src="{{ '/' | url }}assets/img/catalog/green-web-foundation.svg" loading="lazy" alt="Green Web Foundation, Website Carbon Footprint report" width="200" height="48" class="ui-section-catalog--report-logo">
+                    </a>
+                </div>
+                <a href="{{ '/' | url }}co2/#Subscribe" aria-label="Get the report: Website Carbon Footprint" class="ui-component-card--catalog-cta">Get the report</a>
+            </div>
             <div class="ui-component-card--catalog ui-component-card--catalog-feature">
-                <h3>Want all six?</h3>
-                <p>One subscription, every report: performance, security, accessibility, analytics, SEO and AI search. Give each report its own pages, recipients and schedule, so every team gets the numbers it acts on, in its own inbox.</p>
+                <h3>Want all seven?</h3>
+                <p>One subscription, every report: performance, security, accessibility, analytics, SEO, AI search and sustainability. Give each report its own pages, recipients and schedule, so every team gets the numbers it acts on, in its own inbox.</p>
                 <a href="{{ '/' | url }}plans/" aria-label="See Plans" class="ui-component-card--catalog-cta">See Plans</a>
             </div>
         </div>

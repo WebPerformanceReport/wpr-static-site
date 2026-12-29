@@ -56,6 +56,9 @@
   }
 
   function humanize(res, data) {
+    // The Board lists what is wrong with each field; its message only says "Validation failed".
+    const fieldError = data && data.errors ? Object.values(data.errors).flat()[0] : null;
+    if (typeof fieldError === 'string') return fieldError.replace(/[<>&]/g, '');
     if (data && typeof data.message === 'string' && data.message.trim()) return data.message;
     switch (res.status) {
       case 201: return 'Subscription received. Check your inbox.';

@@ -1,0 +1,92 @@
+<form
+  id="subscribeForm"
+  class="wpr-subscribe"
+  action="/report/proxy/subscribe.php"
+  method="post"
+  novalidate
+  data-enhanced="true"
+>
+  <!-- Hidden: the report type. The proxy must know this name -->
+  <input type="hidden" name="source" value="Sustainability" />
+
+  <!-- Hidden timestamp -->
+  <input type="hidden" name="ts" value="" />
+
+  <!-- Honeypot -->
+  <div class="hp" aria-hidden="true" hidden>
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <!-- Email -->
+  <div class="field">
+    <label for="email">Enter your email address <span>*</span></label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      inputmode="email"
+      autocomplete="email"
+      placeholder="EMAIL"
+      aria-describedby="email-hint"
+    />
+    <p id="email-hint" class="hint">
+      Provide your email address to subscribe. Example: abc@xyz.com
+    </p>
+  </div>
+
+  <!-- Website URL -->
+  <div class="field">
+    <label for="siteUrl">Enter your page address <span>*</span></label>
+    <input
+      id="siteUrl"
+      name="siteUrl"
+      type="url"
+      required
+      inputmode="url"
+      placeholder="https://example.com"
+      pattern="https?://.+"
+      maxlength="255"
+      aria-describedby="url-hint"
+    />
+    <p id="url-hint" class="hint">
+      Provide the URL of the page to measure. Example: https://example.com/
+    </p>
+  </div>
+
+  <!-- Device -->
+  <div class="field">
+    <label for="device">Choose Device Mode <span>*</span></label>
+    <select id="device" name="device" required aria-describedby="device-hint">
+      <option value="" disabled selected hidden>Select one</option>
+      <option value="mobile">mobile</option>
+      <option value="desktop">desktop</option>
+    </select>
+    <p id="device-hint" class="hint">
+      The page is measured as this device loads it.
+    </p>
+  </div>
+
+  <!-- Consent -->
+  <div class="field checkbox">
+    <input id="consent" name="consent" type="checkbox" value="on" required />
+    <label for="consent">
+      I agree to receive reports and accept the <a href="/terms-of-service/">Terms of Service</a>.
+    </label>
+  </div>
+
+  <!-- Submit -->
+  <div class="actions">
+    <button type="submit" data-submit>SUBSCRIBE</button>
+  </div>
+
+  <!-- Footnote -->
+  <p class="footnote">
+    Built on top of CO2.js from The Green Web Foundation.
+  </p>
+</form>
+
+<div id="wpr-messages" class="wpr-messages" role="status" aria-live="polite" hidden></div>
+
+{% include "layouts/shared/form-subscribe-script.njk" %}

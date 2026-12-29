@@ -3661,13 +3661,6 @@ main > section.ui-section-title:first-of-type {
   cursor: default;
 }
 
-/* The bundle card sits on its own row under the six report cards, full width,
-   and sells every report type rather than a single one. Grid, not flex: the
-   row must not pick up the 2- and 3-column grid or its third-card offset. */
-.ui-section-catalog__layout--feature {
-  display: grid;
-}
-
 /* The last slot sells the bundle rather than a single report. */
 .ui-component-card--catalog-feature {
   background-color: var(--ui-color-background-secondary);
@@ -3678,7 +3671,16 @@ main > section.ui-section-title:first-of-type {
 /* On brand, so white like the title bands. */
 .ui-component-card--catalog-feature h3 { color: var(--ui-color-n-000); }
 
-/* Keeps the lines a comfortable length on the full-width card. */
+/* Seven reports leave two free columns in the last desktop row. */
+@media screen and (min-width: 64rem) {
+
+  .ui-component-card--catalog-feature {
+    grid-column: span 2;
+    justify-self: stretch;
+  }
+}
+
+/* Keeps the lines a comfortable length on the wide card. */
 .ui-component-card--catalog-feature p {
   color: var(--ui-color-typography-button);
   max-width: 40rem;
