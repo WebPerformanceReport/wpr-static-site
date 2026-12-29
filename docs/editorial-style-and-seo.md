@@ -20,14 +20,15 @@ A page starts with the goal and gets more technical further down.
 3. **First line:** what kind of report it is, in everyday words.
    - Free reports: "Website security report every week in your inbox."
    - Paid reports: "Web analytics report delivered directly to your inbox."
-4. **Paragraph:** one sentence. Start with the goal, then say what the reader will see,
-   and end with the next step, such as "what to prioritize" or "where to focus next".
+4. **Paragraph:** one or two sentences. Say why the subject matters or what the goal is.
+   Then say what the reader will know, and the next step, such as "what to prioritize" or
+   "where to focus next". Name the subject in everyday words, such as security or sustainability.
 
 Do not put units, scales, formulas or long lists of metrics in the hero.
 
 | Avoid | Prefer |
 |---|---|
-| "Know how much CO2 one visit to your page produces, how it rates from A+ to F..." | "Reduce the carbon footprint of your website and give your visitors a lighter, faster experience..." |
+| "Know how much CO2 one visit to your page produces, how it rates from A+ to F..." | "Every visit to your website uses energy and has an impact on the environment. Make sustainability part of your decisions..." |
 
 ## Writing rules
 
