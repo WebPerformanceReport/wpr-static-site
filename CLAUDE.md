@@ -42,6 +42,8 @@ This is an **Eleventy (11ty)** static site. The config is `eleventy.config.js` a
 
 **Site metadata:** `_data/site.json` holds the canonical origin and branding (`url`, `name`, `logo`, `defaultImage`). `sitemap.njk` → `/sitemap.xml` and `robots.njk` → `/robots.txt` are generated from it; the sitemap has an `excluded` array at the top for pages that should stay out. `_includes/layouts/shared/schema-post.njk` emits `BlogPosting` + `BreadcrumbList` JSON-LD and is included from `blog/base.njk` when `pageClass == "page--post"`.
 
+**Texts and SEO:** follow `docs/editorial-style-and-seo.md` when you write or change a report page.
+
 **Template system:** Pages are `.liquid` files (front matter + HTML); layouts are `.njk` (Nunjucks) files in `_includes/layouts/`. Liquid files declare their layout in front matter (`layout: layouts/home.njk`) and Nunjucks layouts use `{% block %}` / `{% include %}` for composition.
 
 **Layout structure per section:**

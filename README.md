@@ -42,3 +42,7 @@ Or in debug mode:
 ```
 DEBUG=* npx eleventy
 ```
+
+## Writing for the website
+
+See [Editorial Style and SEO Structure](docs/editorial-style-and-seo.md) before you write or change a report page.
